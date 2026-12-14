@@ -2,8 +2,8 @@ const CACHE_NAME = "nexus-pwa-v3";
 const APP_FILES = [
   "./", "./index.html", "./style.css", "./nexus2.css",
   "./database.js", "./app.js", "./nexus2.js", "./manifest.json",
-  "./icons/icon.svg", "./icons/icon-192.png", "./icons/icon-512.png",
-  "./icons/apple-touch-icon.png"
+  "./icon.svg", "./icon-192.png", "./icon-512.png",
+  "./apple-touch-icon.png"
 ];
 
 self.addEventListener("install", event => {
