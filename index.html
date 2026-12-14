@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0d14">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="NEXUS">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="description" content="NEXUS — персональное пространство для планирования и концентрации.">
+  <title>NEXUS — Personal OS</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="nexus2.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="NEXUS home">
+        <span class="brand-mark">N</span><span>NEXUS</span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Основная навигация">
+        <button class="nav-item active" data-page="home"><span>⌂</span>Главная</button>
+        <button class="nav-item" data-page="tasks"><span>☷</span>Задачи</button>
+        <button class="nav-item" data-page="calendar"><span>▦</span>Календарь</button>
+        <button class="nav-item" data-page="focus"><span>◷</span>Фокус</button>
+        <button class="nav-item" data-page="files"><span>▱</span>Файлы</button>
+        <button class="nav-item" data-page="schedule"><span>◷</span>Расписание</button>
+        <button class="nav-item" data-page="habits"><span>✦</span>Привычки</button>
+        <button class="nav-item" data-page="goals"><span>◎</span>Цели</button>
+        <button class="nav-item" data-page="journal"><span>▤</span>Дневник</button>
+        <button class="nav-item" data-page="analytics"><span>◩</span>Аналитика</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="mini-profile"><div class="avatar">N</div><div><strong>Моё пространство</strong><small>Personal workspace</small></div></div>
+        <button class="nav-item" data-page="settings"><span>⚙</span>Настройки</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">N</span>NEXUS</div>
+        <div class="breadcrumb"><span>WORKSPACE</span><b>/</b><strong id="page-name">Главная</strong></div>
+        <div class="top-actions">
+          <span class="today-chip" id="today-chip"></span>
+          <button class="icon-button" id="quick-add" aria-label="Добавить задачу">＋</button>
+        </div>
+      </header>
+
+      <section class="page active" id="page-home">
+        <div class="welcome-row">
+          <div><p class="eyebrow" id="welcome-date">ТВОЁ ПРОСТРАНСТВО</p><h1>С возвращением<span class="accent">.</span></h1><p class="muted">Сосредоточься на том, что действительно важно.</p></div>
+          <div class="welcome-orb"><span>✦</span></div>
+        </div>
+        <div class="hero-insight"><div><span class="eyebrow">ТВОЙ РИТМ</span><strong id="day-progress">0%</strong><small>дня выполнено</small></div><div class="progress-track"><i id="day-progress-bar"></i></div><div class="hero-insight-note">Постоянство важнее идеального темпа.</div></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Задачи сегодня</span><span class="stat-icon violet">☷</span></div><strong id="stat-tasks">0</strong><small>Запланировано на сегодня</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Выполнено</span><span class="stat-icon green">✓</span></div><strong id="stat-done">0</strong><small>Задач завершено сегодня</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Фокус-сессии</span><span class="stat-icon blue">◷</span></div><strong id="stat-focus">0</strong><small>Завершённых помодоро</small></article>
+        </div>
+        <div class="v2-home-grid"><section class="panel v2-card"><div class="panel-heading"><div><p class="eyebrow">ПРИВЫЧКИ</p><h2>Маленькие победы</h2></div><button class="text-button" data-go="habits">Открыть ↗</button></div><div id="home-habits" class="v2-mini-list"></div></section><section class="panel v2-card"><div class="panel-heading"><div><p class="eyebrow">ЦЕЛИ</p><h2>Движение вперёд</h2></div><button class="text-button" data-go="goals">Все цели ↗</button></div><div id="home-goals" class="v2-mini-list"></div></section></div>
+        <section class="panel countdown-panel"><div class="panel-heading"><div><p class="eyebrow">ВАЖНЫЕ ДАТЫ</p><h2>До события осталось</h2></div><button class="text-button" id="add-countdown">＋ Добавить</button></div><div id="home-countdowns" class="countdown-list"></div></section>
+        <div class="content-grid">
+          <section class="panel tasks-panel">
+            <div class="panel-heading"><div><p class="eyebrow">ПЛАН НА ДЕНЬ</p><h2>Сегодняшние задачи</h2></div><button class="text-button" data-go="tasks">Все задачи ↗</button></div>
+            <div id="home-task-list" class="task-list"></div>
+            <button class="add-inline" id="home-add-task">＋ Добавить задачу</button>
+          </section>
+          <section class="panel agenda-panel">
+            <div class="panel-heading"><div><p class="eyebrow">РАСПИСАНИЕ</p><h2>Ближайшие события</h2></div><button class="text-button" data-go="calendar">Календарь ↗</button></div>
+            <div id="home-events" class="event-list"></div>
+            <div class="quote-card"><span>✦</span><p>Маленькие шаги каждый день создают большие изменения.</p><small>— NEXUS NOTE</small></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="page" id="page-tasks">
+        <div class="page-heading"><div><p class="eyebrow">ОРГАНИЗАЦИЯ</p><h1>Мои задачи<span class="accent">.</span></h1><p class="muted">Разложи большие цели на понятные шаги.</p></div><button class="primary-button" id="add-task">＋ Новая задача</button></div>
+        <div class="filter-row"><button class="filter-chip selected" data-filter="all">Все</button><button class="filter-chip" data-filter="active">Активные</button><button class="filter-chip" data-filter="done">Выполненные</button></div>
+        <div class="panel"><div id="all-task-list" class="task-list roomy"></div></div>
+      </section>
+
+      <section class="page" id="page-calendar">
+        <div class="page-heading"><div><p class="eyebrow">ТВОЁ ВРЕМЯ</p><h1>Календарь<span class="accent">.</span></h1><p class="muted">События, встречи и важные даты.</p></div><button class="primary-button" id="add-event">＋ Событие</button></div>
+        <section class="panel calendar-panel">
+          <div class="calendar-toolbar"><button class="icon-button" id="prev-month">‹</button><h2 id="month-label"></h2><button class="icon-button" id="next-month">›</button><button class="text-button today-button" id="go-today">Сегодня</button></div>
+          <div class="calendar-grid" id="calendar-grid"></div>
+        </section>
+        <section class="panel selected-day-panel"><div class="panel-heading"><div><p class="eyebrow">ВЫБРАННАЯ ДАТА</p><h2 id="selected-date-label">События</h2></div></div><div id="selected-day-events" class="event-list"></div></section>
+      </section>
+
+      <section class="page" id="page-schedule">
+        <div class="page-heading"><div><p class="eyebrow">ТВОЙ ДЕНЬ</p><h1>Расписание<span class="accent">.</span></h1><p class="muted">Разложи день на спокойные и понятные блоки.</p></div><button class="primary-button" id="add-schedule">＋ Блок времени</button></div>
+        <div class="panel"><div id="schedule-list" class="timeline-list"></div></div>
+      </section>
+      <section class="page" id="page-habits">
+        <div class="page-heading"><div><p class="eyebrow">ЕЖЕДНЕВНЫЙ РИТМ</p><h1>Привычки<span class="accent">.</span></h1><p class="muted">Небольшие действия, которые складываются в результат.</p></div><button class="primary-button" id="add-habit">＋ Привычка</button></div>
+        <div class="panel"><div class="section-summary"><div><strong id="habit-count">0/0</strong><small>выполнено сегодня</small></div><div class="progress-track"><i id="habit-progress"></i></div></div><div id="habit-list" class="v2-list"></div></div>
+      </section>
+      <section class="page" id="page-goals">
+        <div class="page-heading"><div><p class="eyebrow">ДОЛГОСРОЧНЫЙ ФОКУС</p><h1>Мои цели<span class="accent">.</span></h1><p class="muted">Большие планы становятся реальнее, когда виден следующий шаг.</p></div><button class="primary-button" id="add-goal">＋ Новая цель</button></div>
+        <div id="goal-list" class="goal-grid"></div>
+      </section>
+      <section class="page" id="page-journal">
+        <div class="page-heading"><div><p class="eyebrow">ЛИЧНОЕ ПРОСТРАНСТВО</p><h1>Дневник<span class="accent">.</span></h1><p class="muted">Записывай мысли и отмечай настроение без оценок.</p></div><button class="primary-button" id="add-journal">＋ Запись</button></div>
+        <div class="panel journal-compose"><p class="eyebrow">КАК ПРОШЁЛ ДЕНЬ?</p><div class="mood-picker" id="mood-picker"><button data-mood="Отлично">✦<small>Отлично</small></button><button data-mood="Хорошо">☀<small>Хорошо</small></button><button data-mood="Нормально">◐<small>Нормально</small></button><button data-mood="Непросто">☁<small>Непросто</small></button></div><textarea id="journal-quick" rows="3" placeholder="Что сегодня было важным? За что ты благодарен? Что хочется запомнить?"></textarea><button class="primary-button" id="save-journal-quick">Сохранить запись</button></div>
+        <div id="journal-list" class="journal-list"></div>
+      </section>
+      <section class="page" id="page-analytics">
+        <div class="page-heading"><div><p class="eyebrow">ОБРАТНАЯ СВЯЗЬ</p><h1>Аналитика<span class="accent">.</span></h1><p class="muted">Смотри на прогресс, чтобы лучше понимать свой ритм.</p></div></div>
+        <div class="stats-grid analytics-stats"><article class="stat-card"><div class="stat-top">Задачи выполнены</div><strong id="analytics-done">0</strong><small>всего</small></article><article class="stat-card"><div class="stat-top">Фокус</div><strong id="analytics-focus">0</strong><small>сессий</small></article><article class="stat-card"><div class="stat-top">Привычки</div><strong id="analytics-habits">0%</strong><small>сегодня</small></article></div>
+        <div class="panel"><div class="panel-heading"><div><p class="eyebrow">ПОСЛЕДНИЕ 7 ДНЕЙ</p><h2>Активность</h2></div></div><div id="analytics-chart" class="bar-chart"></div></div>
+      </section>
+      <section class="page" id="page-focus">
+        <div class="page-heading"><div><p class="eyebrow">ГЛУБОКАЯ РАБОТА</p><h1>Режим фокуса<span class="accent">.</span></h1><p class="muted">Одна задача за раз. Сделай паузу, когда нужно.</p></div></div>
+        <div class="focus-layout">
+          <section class="panel focus-panel">
+            <div class="focus-mode" id="focus-mode">FOCUS SESSION</div>
+            <div class="timer-ring" id="timer-ring"><div class="timer-inner"><strong id="timer-display">25:00</strong><span id="timer-caption">ВРЕМЯ ДЛЯ ФОКУСА</span></div></div>
+            <div class="timer-controls"><button class="primary-button" id="timer-start">Начать</button><button class="secondary-button" id="timer-reset">Сбросить</button></div>
+            <div class="timer-settings"><label>Фокус <select id="focus-minutes"><option value="25">25 минут</option><option value="30">30 минут</option><option value="45">45 минут</option><option value="50">50 минут</option></select></label><label>Перерыв <select id="break-minutes"><option value="5">5 минут</option><option value="10">10 минут</option><option value="15">15 минут</option></select></label></div>
+          </section>
+          <section class="panel focus-info"><p class="eyebrow">ТВОЯ КОНЦЕНТРАЦИЯ</p><h2>Ритм работы</h2><p class="muted">После завершения фокус-сессии сделай короткий перерыв. После четырёх сессий устрой более длинный отдых.</p><div class="session-dots" id="session-dots"><i></i><i></i><i></i><i></i></div><div class="focus-total"><strong id="focus-total">0</strong><span>завершённых сессий всего</span></div><div class="tip-box">✦ Совет: убери лишние вкладки и выбери одну конкретную задачу перед стартом.</div></section>
+        </div>
+      </section>
+
+      <section class="page" id="page-files">
+        <div class="page-heading"><div><p class="eyebrow">ТВОЯ БИБЛИОТЕКА</p><h1>Файлы и заметки<span class="accent">.</span></h1><p class="muted">Собирай идеи, документы и материалы в одном месте.</p></div><div class="button-row"><button class="secondary-button" id="upload-file">↑ Загрузить</button><button class="primary-button" id="add-note">＋ Заметка</button></div></div>
+        <div class="file-toolbar"><div class="folder-path" id="folder-path">▱ Все файлы</div><div class="file-tools"><input id="note-search" class="v2-search" placeholder="Поиск по заметкам…"><button class="text-button" id="add-folder">＋ Новая папка</button></div></div>
+        <div id="file-grid" class="file-grid"></div>
+        <input type="file" id="file-input" hidden multiple>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="page-heading"><div><p class="eyebrow">ПЕРСОНАЛИЗАЦИЯ</p><h1>Настройки<span class="accent">.</span></h1><p class="muted">Настрой NEXUS под себя.</p></div></div>
+        <div class="panel settings-panel"><h2>Рабочее пространство</h2><label class="setting-row"><span><strong>Имя пространства</strong><small>Отображается в боковом меню</small></span><input id="workspace-name" value="Моё пространство" maxlength="30"></label><label class="setting-row"><span><strong>Тема</strong><small>Внешний вид приложения</small></span><select id="theme-select"><option value="dark">Тёмная</option><option value="light">Светлая</option></select></label><div class="setting-row"><span><strong>Экспорт данных</strong><small>Скачать резервную копию NEXUS</small></span><button class="secondary-button" id="export-data">Экспорт JSON</button></div><div class="setting-row"><span><strong>Импорт данных</strong><small>Восстановить резервную копию</small></span><button class="secondary-button" id="import-data">Импорт JSON</button><input type="file" id="import-input" accept="application/json" hidden></div><p class="small-note">Данные хранятся локально в браузере этого устройства. Регулярно создавай резервные копии.</p></div>
+      </section>
+    </main>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Мобильная навигация">
+    <button class="active" data-page="home"><span>⌂</span><small>Главная</small></button>
+    <button data-page="tasks"><span>☷</span><small>Задачи</small></button>
+    <button data-page="calendar"><span>▦</span><small>Календарь</small></button>
+    <button data-page="focus"><span>◷</span><small>Фокус</small></button>
+    <button data-page="files"><span>▱</span><small>Файлы</small></button>
+    <button data-page="habits"><span>✦</span><small>Привычки</small></button>
+    <button data-page="goals"><span>◎</span><small>Цели</small></button>
+    <button data-page="schedule"><span>◷</span><small>План</small></button>
+    <button data-page="journal"><span>▤</span><small>Дневник</small></button>
+    <button data-page="analytics"><span>◩</span><small>Итоги</small></button>
+  </nav>
+
+  <dialog id="task-dialog" class="modal">
+    <form id="task-form" method="dialog">
+      <div class="modal-heading"><div><p class="eyebrow">ПЛАНИРОВАНИЕ</p><h2 id="task-dialog-title">Новая задача</h2></div><button type="button" class="close-button" data-close="task-dialog">×</button></div>
+      <input type="hidden" id="task-id">
+      <label>Название задачи<input id="task-title" required maxlength="100" placeholder="Например, изучить JavaScript"></label>
+      <label>Описание<textarea id="task-description" rows="3" placeholder="Дополнительные детали..."></textarea></label>
+      <div class="form-row"><label>Дата<input id="task-date" type="date" required></label><label>Приоритет<select id="task-priority"><option value="normal">Обычный</option><option value="high">Высокий</option><option value="low">Низкий</option></select></label></div>
+      <div class="modal-actions"><button type="button" class="secondary-button" data-close="task-dialog">Отмена</button><button class="primary-button" type="submit">Сохранить</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="event-dialog" class="modal">
+    <form id="event-form" method="dialog">
+      <div class="modal-heading"><div><p class="eyebrow">КАЛЕНДАРЬ</p><h2>Новое событие</h2></div><button type="button" class="close-button" data-close="event-dialog">×</button></div>
+      <label>Название<input id="event-title" required maxlength="100" placeholder="Например, встреча"></label>
+      <div class="form-row"><label>Дата<input id="event-date" type="date" required></label><label>Время<input id="event-time" type="time" value="12:00"></label></div>
+      <label>Описание<textarea id="event-description" rows="2"></textarea></label>
+      <div class="modal-actions"><button type="button" class="secondary-button" data-close="event-dialog">Отмена</button><button class="primary-button" type="submit">Сохранить</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="note-dialog" class="modal">
+    <form id="note-form" method="dialog">
+      <div class="modal-heading"><div><p class="eyebrow">БЫСТРАЯ ЗАПИСЬ</p><h2 id="note-dialog-title">Новая заметка</h2></div><button type="button" class="close-button" data-close="note-dialog">×</button></div>
+      <input type="hidden" id="note-id">
+      <label>Название<input id="note-title" required maxlength="100" placeholder="Название заметки"></label>
+      <label>Содержание<textarea id="note-content" rows="7" placeholder="Запиши свою идею..."></textarea></label>
+      <label>Теги<input id="note-tags" maxlength="100" placeholder="учёба, идеи, личное"></label>
+      <label class="favorite-toggle"><input type="checkbox" id="note-favorite"> Добавить в избранное</label>
+      <div class="modal-actions"><button type="button" class="secondary-button" data-close="note-dialog">Отмена</button><button class="primary-button" type="submit">Сохранить</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="folder-dialog" class="modal">
+    <form id="folder-form" method="dialog">
+      <div class="modal-heading"><div><p class="eyebrow">БИБЛИОТЕКА</p><h2>Новая папка</h2></div><button type="button" class="close-button" data-close="folder-dialog">×</button></div>
+      <label>Название папки<input id="folder-name" required maxlength="50" placeholder="Например, Учёба"></label>
+      <div class="modal-actions"><button type="button" class="secondary-button" data-close="folder-dialog">Отмена</button><button class="primary-button" type="submit">Создать</button></div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="database.js"></script>
+  <script src="app.js"></script>
+  <script src="nexus2.js"></script>
+</body>
+</html>
