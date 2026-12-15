@@ -1,7 +1,7 @@
 /* NEXUS local database — IndexedDB */
 const NexusDB = (() => {
   const DB_NAME = "nexus-personal-os";
-  const DB_VERSION = 2;
+  const DB_VERSION = 3;
   let database;
 
   function open() {
@@ -10,7 +10,7 @@ const NexusDB = (() => {
       const request = indexedDB.open(DB_NAME, DB_VERSION);
       request.onupgradeneeded = () => {
         const db = request.result;
-        ["tasks", "events", "folders", "notes", "files", "sessions", "habits", "habitLogs", "goals", "journal", "schedule", "countdowns"].forEach(name => {
+        ["tasks", "events", "folders", "notes", "files", "sessions", "habits", "habitLogs", "goals", "journal", "schedule", "countdowns", "subtasks", "projects", "milestones", "settings", "achievements", "userProgress", "bookmarks", "knowledgeLinks", "activityLog", "reminders", "backupSnapshots"].forEach(name => {
           if (!db.objectStoreNames.contains(name)) {
             const store = db.createObjectStore(name, { keyPath: "id" });
             if (name === "tasks" || name === "events" || name === "files" || name === "notes") {
@@ -43,6 +43,8 @@ const NexusDB = (() => {
     async get(name, id) { return store(name, "readonly", s => s.get(id)); },
     async put(name, value) { return store(name, "readwrite", s => s.put(value)); },
     async delete(name, id) { return store(name, "readwrite", s => s.delete(id)); },
-    async clear(name) { return store(name, "readwrite", s => s.clear()); }
+    async clear(name) { return store(name, "readwrite", s => s.clear()); },
+    async getStoreNames() { const db = await open(); return Array.from(db.objectStoreNames); },
+    async count(name) { return store(name, "readonly", s => s.count()); }
   };
 })();

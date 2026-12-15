@@ -1,8 +1,8 @@
 {
-  "name": "NEXUS — Personal OS",
+  "name": "NEXUS INFINITY — Personal OS",
   "short_name": "NEXUS",
-  "description": "Персональное пространство для планирования и концентрации",
-  "start_url": "./",
+  "description": "NEXUS INFINITY — персональная система планирования, знаний и концентрации",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#0b0d14",
@@ -10,25 +10,25 @@
   "lang": "ru",
   "icons": [
     {
-      "src": "icon-192.png",
+      "src": "icons/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-512.png",
+      "src": "icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-512.png",
+      "src": "icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "icon.svg",
+      "src": "icons/icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"

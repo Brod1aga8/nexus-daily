@@ -216,25 +216,35 @@
     const url=URL.createObjectURL(file.blob);const a=document.createElement("a");a.href=url;a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   }
   async function exportData(){
-    const data={version:1,exportedAt:new Date().toISOString(),stores:{}};
-    for(const name of ["tasks","events","folders","notes","sessions"]){data.stores[name]=await NexusDB.getAll(name);}
-    const files=await NexusDB.getAll("files");
-    data.stores.files=await Promise.all(files.map(async f=>({...f,blobData:await blobToDataURL(f.blob),blob:undefined})));
-    const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
-    const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=`nexus-backup-${todayISO()}.json`;a.click();URL.revokeObjectURL(url);toast("Резервная копия создана");
+    const names=(await NexusDB.getStoreNames()).filter(name=>name!=="backupSnapshots");
+    const data={format:"nexus-infinity-backup",version:2,appVersion:"NEXUS INFINITY",exportedAt:new Date().toISOString(),stores:{}};
+    for(const name of names){
+      const records=await NexusDB.getAll(name);
+      if(name==="files") data.stores[name]=await Promise.all(records.map(async f=>({...f,blobData:f.blob?await blobToDataURL(f.blob):null,blob:undefined})));
+      else data.stores[name]=records;
+    }
+    const blob=new Blob([JSON.stringify(data)],{type:"application/json"});
+    const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=`nexus-infinity-backup-${todayISO()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);toast("Полная резервная копия создана");
   }
   function blobToDataURL(blob){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob);});}
   function dataURLToBlob(data){const [head,body]=data.split(",");const mime=(head.match(/:(.*?);/)||[])[1]||"application/octet-stream";const bytes=atob(body);const arr=new Uint8Array(bytes.length);for(let i=0;i<bytes.length;i++)arr[i]=bytes.charCodeAt(i);return new Blob([arr],{type:mime});}
   async function importData(file){
-    const parsed=JSON.parse(await file.text());if(!parsed.stores)throw new Error("Неверный файл резервной копии");
-    for(const name of ["tasks","events","folders","notes","sessions","files"]){
-      if(!Array.isArray(parsed.stores[name]))continue;
-      for(const item of parsed.stores[name]){
+    if(file.size>100*1024*1024) throw new Error("Файл резервной копии больше 100 МБ");
+    const parsed=JSON.parse(await file.text());
+    if(!parsed.stores||typeof parsed.stores!=="object") throw new Error("Неверный файл резервной копии");
+    const allowed=(await NexusDB.getStoreNames()).filter(name=>name!=="backupSnapshots");
+    let imported=0;
+    for(const name of allowed){
+      const rows=parsed.stores[name]; if(!Array.isArray(rows)) continue;
+      if(rows.length>100000) throw new Error("Слишком много записей в хранилище "+name);
+      for(const source of rows){
+        if(!source||typeof source!=="object"||typeof source.id!=="string") continue;
+        const item={...source};
         if(name==="files"&&item.blobData){item.blob=dataURLToBlob(item.blobData);delete item.blobData;}
-        await NexusDB.put(name,item);
+        await NexusDB.put(name,item); imported++;
       }
     }
-    toast("Данные импортированы");await refresh();await renderFiles();
+    toast(`Импортировано записей: ${imported}`);await refresh();await renderFiles();
   }
   async function refresh(){await renderHome();if(currentPage==="tasks")await renderTasks();if(currentPage==="calendar")await renderCalendar();if(currentPage==="files")await renderFiles();}
 

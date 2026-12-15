@@ -1,0 +1,6 @@
+/* NEXUS INFINITY progressive enhancements */
+.infinity-switch { display:flex; align-items:center; gap:8px; color:var(--text-secondary, #a9adbd); font-size:13px; }
+.infinity-switch input { accent-color:#9b7bff; width:18px; height:18px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior:auto !important; animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; }
+}
